@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>README Generator — Live Demo</title>
+<meta name="description" content="In-browser port of the Node.js Challenge README Generator CLI. Fill the form, preview Markdown, copy or download README.md.">
+<style>
+:root{--bg:#0f172a;--panel:#fff;--ink:#172033;--muted:#5b6b82;--line:#dbe3ef;--accent:#2563eb;--accent2:#0ea5a4;--code:#0b1220;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(160deg,#0f172a,#12325e 55%,#0f766e);color:var(--ink);line-height:1.55}
+a{color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 18px 48px}
+header{color:#fff;padding:22px 4px 20px}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:#93c5fd}
+h1{margin:.25rem 0 .5rem;font-size:clamp(2rem,5vw,3.4rem);line-height:1.05}
+.lede{max-width:760px;color:#dbeafe;margin:0 0 14px}
+.repo{display:inline-block;background:#fff;color:#12325e;font-weight:700;text-decoration:none;padding:.55rem .9rem;border-radius:999px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.card{background:var(--panel);border-radius:var(--radius);padding:20px;box-shadow:0 18px 45px rgba(0,0,0,.28)}
+.card h2{margin:0 0 4px;font-size:1.25rem}.hint{color:var(--muted);margin:0 0 16px;font-size:.94rem}
+label{display:block;font-weight:700;margin:14px 0 5px}label:first-of-type{margin-top:0}
+input,textarea,select{width:100%;padding:.68rem .75rem;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fbfdff;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+button{border:0;border-radius:999px;padding:.65rem 1rem;font:inherit;font-weight:750;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#e8eef7;color:#17325e}button:hover{filter:brightness(1.07)}
+pre{background:var(--code);color:#e2e8f0;border-radius:12px;padding:16px;overflow:auto;white-space:pre-wrap;word-break:break-word;min-height:560px;max-height:78vh;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0}
+.status{min-height:1.5em;color:#0f766e;font-weight:650;margin:.6rem 0 0}
+footer{color:#dbeafe;text-align:center;padding:24px 10px 0;font-size:.94rem}footer a{color:#fff}
+@media(max-width:860px){.grid,.row{grid-template-columns:1fr}pre{min-height:420px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="eyebrow">Live demo · In-browser port of the CLI</p>
+<h1>README Generator</h1>
+<p class="lede">The original is a Node.js / Inquirer command-line app that asks a few questions and writes a polished <code>README.md</code>. This demo runs the same idea entirely in your browser — edit the form and watch the Markdown update live.</p>
+<a class="repo" href="https://github.com/Letmego1st/Node.js-Challenge-Readme-Generator">View the original repository on GitHub →</a>
+</header>
+
+<main class="grid">
+<section class="card" aria-labelledby="form-heading">
+<h2 id="form-heading">1. Describe your project</h2>
+<p class="hint">Every keystroke regenerates the preview. Nothing is uploaded or saved.</p>
+<form id="readme-form">
+<label for="title">Project title</label>
+<input id="title" name="title" type="text" value="Weather Dashboard" autocomplete="off">
+
+<label for="description">Description</label>
+<textarea id="description" name="description">A browser-based dashboard that shows current conditions and a five-day forecast for any city, with recent searches saved for quick access.</textarea>
+
+<label for="installation">Installation</label>
+<textarea id="installation" name="installation">Clone the repository, then open index.html in your browser. No build step is required.</textarea>
+
+<label for="usage">Usage</label>
+<textarea id="usage" name="usage">Search for a city to see its current weather and five-day forecast. Click a city in the history list to reload its forecast.</textarea>
+
+<label for="license">License</label>
+<select id="license" name="license">
+<option value="MIT" selected>MIT</option>
+<option value="Apache-2.0">Apache 2.0</option>
+<option value="GPL-3.0">GPL 3.0</option>
+<option value="BSD-3-Clause">BSD 3-Clause</option>
+<option value="ISC">ISC</option>
+<option value="None">None</option>
+</select>
+
+<label for="contributing">Contributing</label>
+<textarea id="contributing" name="contributing">Fork the repository, create a feature branch, and open a pull request with a clear description of your change.</textarea>
+
+<label for="tests">Tests</label>
+<textarea id="tests" name="tests">Run npm test to execute the test suite.</textarea>
+
+<div class="row">
+<div>
+<label for="github">GitHub username</label>
+<input id="github" name="github" type="text" value="Letmego1st" autocomplete="off" spellcheck="false">
+</div>
+<div>
+<label for="email">Email</label>
+<input id="email" name="email" type="email" value="you@example.com" autocomplete="email">
+</div>
+</div>
+</form>
+</section>
+
+<section class="card" aria-labelledby="preview-heading">
+<h2 id="preview-heading">2. Your README.md</h2>
+<p class="hint">Generated Markdown, including a license badge, table of contents, and a Questions section.</p>
+<div class="actions">
+<button type="button" id="copy-btn">Copy Markdown</button>
+<button type="button" id="download-btn" class="secondary">Download README.md</button>
+<button type="button" id="reset-btn" class="secondary">Reset example</button>
+</div>
+<pre id="preview" aria-label="Generated Markdown preview" tabindex="0"></pre>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</section>
+</main>
+
+<footer>
+<p>Demo for <a href="https://github.com/Letmego1st/Node.js-Challenge-Readme-Generator">Letmego1st/Node.js-Challenge-Readme-Generator</a> · Runs locally in your browser; no data leaves this page.</p>
+</footer>
+</div>
+
+<script>
+"use strict";
+var LICENSES = {
+  "MIT": { label: "MIT", badge: "MIT-yellow.svg", url: "https://opensource.org/licenses/MIT" },
+  "Apache-2.0": { label: "Apache 2.0", badge: "Apache_2.0-blue.svg", url: "https://opensource.org/licenses/Apache-2.0" },
+  "GPL-3.0": { label: "GPL v3", badge: "GPLv3-blue.svg", url: "https://www.gnu.org/licenses/gpl-3.0" },
+  "BSD-3-Clause": { label: "BSD 3-Clause", badge: "BSD_3--Clause-blue.svg", url: "https://opensource.org/licenses/BSD-3-Clause" },
+  "ISC": { label: "ISC", badge: "ISC-blue.svg", url: "https://opensource.org/licenses/ISC" }
+};
+var FIELDS = ["title","description","installation","usage","license","contributing","tests","github","email"];
+var form = document.getElementById("readme-form");
+var preview = document.getElementById("preview");
+var statusEl = document.getElementById("status");
+var defaults = {};
+FIELDS.forEach(function (id) { defaults[id] = document.getElementById(id).value; });
+
+function val(id) { return document.getElementById(id).value.trim(); }
+
+function generateMarkdown() {
+  var title = val("title") || "Untitled Project";
+  var licenseKey = val("license");
+  var license = LICENSES[licenseKey] || null;
+  var github = val("github").replace(/^@/, "");
+  var email = val("email");
+  var lines = [];
+  lines.push("# " + title, "");
+  if (license) {
+    lines.push("[![License: " + license.label + "](https://img.shields.io/badge/License-" + license.badge + ")](" + license.url + ")", "");
+  }
+  lines.push("## Description", "", val("description") || "_Add a description._", "");
+  lines.push("## Table of Contents", "");
+  ["Installation","Usage","License","Contributing","Tests","Questions"].forEach(function (s) {
+    lines.push("- [" + s + "](#" + s.toLowerCase() + ")");
+  });
+  lines.push("", "## Installation", "", val("installation") || "_Add installation instructions._", "");
+  lines.push("## Usage", "", val("usage") || "_Add usage instructions._", "");
+  lines.push("## License", "");
+  if (license) {
+    lines.push("This project is licensed under the " + license.label + " license. See [" + license.url + "](" + license.url + ") for details.", "");
+  } else {
+    lines.push("This project is not currently licensed.", "");
+  }
+  lines.push("## Contributing", "", val("contributing") || "_Add contribution guidelines._", "");
+  lines.push("## Tests", "", val("tests") || "_Add test instructions._", "");
+  lines.push("## Questions", "");
+  if (github) {
+    lines.push("Find me on GitHub: [" + github + "](https://github.com/" + encodeURIComponent(github) + ")", "");
+  }
+  if (email) {
+    lines.push("Questions or feedback? Reach me at [" + email + "](mailto:" + email + ").", "");
+  }
+  if (!github && !email) lines.push("_Add a GitHub username or email so people can reach you._", "");
+  return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
+}
+
+function render() {
+  // textContent only: user input is never interpreted as HTML.
+  preview.textContent = generateMarkdown();
+}
+form.addEventListener("input", render);
+form.addEventListener("change", render);
+form.addEventListener("submit", function (e) { e.preventDefault(); });
+
+function announce(msg) { statusEl.textContent = msg; }
+
+document.getElementById("copy-btn").addEventListener("click", function () {
+  var text = generateMarkdown();
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    announce(ok ? "Markdown copied to your clipboard." : "Copy failed — select the preview text and copy it manually.");
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      announce("Markdown copied to your clipboard.");
+    }, fallback);
+  } else { fallback(); }
+});
+
+document.getElementById("download-btn").addEventListener("click", function () {
+  var blob = new Blob([generateMarkdown()], { type: "text/markdown;charset=utf-8" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = "README.md";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  announce("README.md downloaded.");
+});
+
+document.getElementById("reset-btn").addEventListener("click", function () {
+  FIELDS.forEach(function (id) { document.getElementById(id).value = defaults[id]; });
+  render();
+  announce("Example values restored.");
+});
+
+render();
+</script>
+</body>
+</html>
